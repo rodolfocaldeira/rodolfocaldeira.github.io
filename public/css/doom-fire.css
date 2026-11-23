@@ -1,0 +1,20 @@
+/* Doom fire background (see js/doom-fire.js). Loaded after style.css. */
+
+/* Fixed to the bottom edge of the viewport, scaled up from a tiny canvas */
+#fire {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none; }
+
+.container {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 80px rgba(70, 200, 205, 0.35), 1px 1px 5px 1px #333; }
+
+@media print {
+  #fire {
+    display: none; } }
