@@ -1,0 +1,19 @@
+/* Shotgun mode (js/shotgun.js) */
+.gun, .gun-fx { position: fixed; pointer-events: none; }
+.gun-fx { left: 0; top: 0; z-index: 6; }
+.gun { z-index: 7; width: 240px; height: 64px; transform-origin: 32px 36px; display: none; image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
+body.shotgun-on .gun { display: block; }
+.gun-hud { position: fixed; left: .8rem; bottom: .8rem; z-index: 8; display: none; align-items: center; gap: .6rem; flex-wrap: wrap; max-width: calc(100vw - 1.6rem); padding: .5rem .8rem; font: .75rem/1.3 Georgia, serif; font-style: italic; color: #e4efef; background: #0d1c1f; border: 2px solid #368b8f; box-shadow: 0 0 20px rgba(70,200,205,.35); }
+body.shotgun-on .gun-hud { display: flex; }
+.gun-hud button { font: inherit; font-family: "HomesteadRegularRegular", Arial, sans-serif; font-style: normal; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: #8fd6d9; background: none; border: 1px solid #355055; padding: .15rem .55rem; cursor: pointer; }
+.gun-hud button:hover { color: #fff; border-color: #8fd6d9; }
+
+body.shotgun-on, body.shotgun-on * { cursor: crosshair !important; }
+body.shotgun-on .controls button, body.shotgun-on .gun-hud button { cursor: pointer !important; }
+body.shotgun-on { user-select: none; -webkit-user-select: none; touch-action: none; }
+#shotgun-toggle[aria-pressed="true"] { color: #fff; background: #368b8f; border-color: #8fd6d9; }
+@media print { .gun, .gun-fx, .gun-hud { display: none !important; } }
+
+/* The mask is a tiny canvas scaled up: keep its edges crisp, but not the images inside the page */
+.container.shot { image-rendering: pixelated; }
+.container.shot * { image-rendering: auto; }
