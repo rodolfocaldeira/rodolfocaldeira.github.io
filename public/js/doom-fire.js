@@ -11,8 +11,13 @@
   var FLAMES = 0.35;  // inferno
   var FRAME_MS = 33;  // ~30 fps, like the original
 
-  // Teal ramp, built from the site's #368b8f
-  var STOPS = [[2, 10, 12], [6, 40, 44], [20, 90, 96], [54, 139, 143], [110, 200, 204], [200, 245, 245], [255, 255, 255]];
+  // Colour ramps per scheme. Teal is built from the site's #368b8f.
+  var RAMPS = {
+    teal:   [[2, 10, 12], [6, 40, 44], [20, 90, 96], [54, 139, 143], [110, 200, 204], [200, 245, 245], [255, 255, 255]],
+    purple: [[10, 4, 22], [40, 14, 76], [92, 44, 170], [150, 104, 240], [200, 170, 255], [240, 226, 255], [255, 255, 255]],
+    doom:   [[7, 7, 7], [70, 8, 0], [160, 26, 4], [225, 84, 10], [252, 164, 30], [255, 232, 120], [255, 255, 255]]
+  };
+  function rampName() { var t = document.documentElement.getAttribute('data-theme'); return t === 'purple' || t === 'doom' ? t : 'teal'; }
 
   var canvas = document.getElementById('fire');
   if (!canvas || !canvas.getContext) return;
@@ -20,13 +25,17 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var lut = new Uint32Array(MAX + 1);
-  for (var i = 0; i <= MAX; i++) {
-    var t = i / MAX * (STOPS.length - 1);
-    var a = Math.floor(t), b = Math.min(a + 1, STOPS.length - 1), f = t - a;
-    var c = [0, 1, 2].map(function (k) { return Math.round(STOPS[a][k] + (STOPS[b][k] - STOPS[a][k]) * f); });
-    var alpha = Math.min(255, Math.round(i / 7 * 255)); // the cool end fades out so the texture shows through
-    lut[i] = (alpha << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; // little-endian RGBA
+  function buildLut() {
+    var STOPS = RAMPS[rampName()];
+    for (var i = 0; i <= MAX; i++) {
+      var t = i / MAX * (STOPS.length - 1);
+      var a = Math.floor(t), b = Math.min(a + 1, STOPS.length - 1), f = t - a;
+      var c = [0, 1, 2].map(function (k) { return Math.round(STOPS[a][k] + (STOPS[b][k] - STOPS[a][k]) * f); });
+      var alpha = Math.min(255, Math.round(i / 7 * 255)); // the cool end fades out so the texture shows through
+      lut[i] = (alpha << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; // little-endian RGBA
+    }
   }
+  buildLut();
 
   var cols, rows, heat, img, px, last = 0;
   var enabled = document.documentElement.getAttribute('data-fire') !== 'off';
@@ -103,6 +112,7 @@
   // Other scripts (the games) can feed the fire: doomFire.burst(strength 1..3)
   window.doomFire = {
     ignite: ignite,
+    recolor: function () { buildLut(); if (reduced) draw(); },
     setEnabled: function (on) {
       enabled = on;
       if (on && !reduced && !running) { running = true; last = 0; window.requestAnimationFrame(frame); }

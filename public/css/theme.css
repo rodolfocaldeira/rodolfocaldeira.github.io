@@ -1,16 +1,18 @@
-/* Dark mode and fire switch for the landing page. Loaded after style.css and doom-fire.css.
+/* Colour schemes (light, dark, purple, doom) and fire switch for the landing page. Loaded after style.css and doom-fire.css.
    The choice is saved in localStorage ("blog:theme", "blog:fire"), the same keys as the blog,
    so it carries between rodolfocaldeira.com and /blog/ (same origin). Plain CSS, no Sass step. */
 :root { --t-paper: #fff; --t-rule: #e4eeee; --t-ink: #333; --t-teal: #368b8f; --t-glow: 70, 200, 205; color-scheme: light; }
 
-html[data-theme="dark"] { color-scheme: dark; --t-paper: #13252a; --t-rule: #2a3d40; --t-ink: #e4efef; --t-teal: #55b8bd; }
-html[data-theme="dark"] body { background-color: #4f7c80; background-blend-mode: multiply; }
-html[data-theme="dark"] .container { background: var(--t-paper); box-shadow: 0 0 80px rgba(var(--t-glow), .35), 1px 1px 5px 1px #000; }
-html[data-theme="dark"] header,
-html[data-theme="dark"] a,
-html[data-theme="dark"] a:visited { color: var(--t-teal); }
-html[data-theme="dark"] a:hover { color: #8fd6d9; }
-html[data-theme="dark"] hr { background: #4a6466; }
+html[data-theme="dark"]   { color-scheme: dark; --t-paper: #13252a; --t-rule: #2a3d40; --t-ink: #e4efef; --t-teal: #55b8bd; --t-hover: #8fd6d9; --t-hr: #4a6466; --t-body: #4f7c80; }
+html[data-theme="purple"] { color-scheme: dark; --t-paper: #1f1733; --t-rule: #382c58; --t-ink: #ece6fa; --t-teal: #b79cff; --t-hover: #d7c6ff; --t-hr: #54437f; --t-body: #6a58a0; --t-glow: 160, 110, 255; }
+html[data-theme="doom"]   { color-scheme: dark; --t-paper: #1a0d0a; --t-rule: #43201a; --t-ink: #f3e6dc; --t-teal: #ff7a2f; --t-hover: #ffb347; --t-hr: #6a3326; --t-body: #8a4a30; --t-glow: 255, 110, 30; }
+html[data-theme="dark"] body, html[data-theme="purple"] body, html[data-theme="doom"] body { background-color: var(--t-body); background-blend-mode: multiply; }
+html[data-theme="dark"] .container, html[data-theme="purple"] .container, html[data-theme="doom"] .container { background: var(--t-paper); box-shadow: 0 0 80px rgba(var(--t-glow), .35), 1px 1px 5px 1px #000; }
+html[data-theme="dark"] header, html[data-theme="dark"] a, html[data-theme="dark"] a:visited,
+html[data-theme="purple"] header, html[data-theme="purple"] a, html[data-theme="purple"] a:visited,
+html[data-theme="doom"] header, html[data-theme="doom"] a, html[data-theme="doom"] a:visited { color: var(--t-teal); }
+html[data-theme="dark"] a:hover, html[data-theme="purple"] a:hover, html[data-theme="doom"] a:hover { color: var(--t-hover); }
+html[data-theme="dark"] hr, html[data-theme="purple"] hr, html[data-theme="doom"] hr { background: var(--t-hr); }
 
 /* Switches, top right of the window */
 .controls { position: fixed; top: .6rem; right: .8rem; z-index: 4; display: flex; gap: .4rem; }
@@ -18,9 +20,11 @@ html[data-theme="dark"] hr { background: #4a6466; }
 .controls button:hover { color: var(--t-ink); border-color: #5cc4c9; transform: translateY(-1px); }
 .controls button:focus-visible { outline: 2px dashed var(--t-teal); outline-offset: 3px; }
 .controls svg { width: 1.15rem; height: 1.15rem; display: block; }
-.controls .sun { display: none; }
+.controls .sun, .controls .palette { display: none; }
 html[data-theme="dark"] .controls .sun { display: block; }
 html[data-theme="dark"] .controls .moon { display: none; }
+html[data-theme="purple"] .controls .palette, html[data-theme="doom"] .controls .palette { display: block; }
+html[data-theme="purple"] .controls .moon, html[data-theme="doom"] .controls .moon { display: none; }
 .controls .slash { display: none; }
 html[data-fire="off"] .controls .slash { display: block; }
 html[data-fire="off"] #fire { display: none; }
