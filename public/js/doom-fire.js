@@ -29,10 +29,18 @@
   }
 
   var cols, rows, heat, img, px, last = 0;
+  var enabled = document.documentElement.getAttribute('data-fire') !== 'off';
+  var running = false;
 
+  // Resizing keeps the fire burning: the old heat grid is copied into the new one,
+  // anchored to the bottom-left, and any new cells at the bottom get fuel.
   function resize() {
-    cols = Math.ceil(window.innerWidth / CELL);
-    rows = Math.ceil(window.innerHeight / CELL);
+    var oldHeat = heat, oldCols = cols, oldRows = rows;
+    var newCols = Math.ceil(window.innerWidth / CELL);
+    var newRows = Math.ceil(window.innerHeight / CELL);
+    if (oldHeat && newCols === oldCols && newRows === oldRows) return;
+    cols = newCols;
+    rows = newRows;
     canvas.width = cols;
     canvas.height = rows;
     canvas.style.width = cols * CELL + 'px';
@@ -40,8 +48,14 @@
     heat = new Uint8Array(cols * rows);
     img = ctx.createImageData(cols, rows);
     px = new Uint32Array(img.data.buffer);
-    for (var x = 0; x < cols; x++) heat[(rows - 1) * cols + x] = MAX;
-    if (reduced) { for (var n = 0; n < rows * 3; n++) step(); draw(); }
+    if (oldHeat) {
+      var w = Math.min(cols, oldCols), h = Math.min(rows, oldRows);
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) heat[(rows - 1 - y) * cols + x] = oldHeat[(oldRows - 1 - y) * oldCols + x];
+      }
+    }
+    for (var fx = 0; fx < cols; fx++) heat[(rows - 1) * cols + fx] = MAX;
+    if (reduced) { if (!oldHeat) { for (var n = 0; n < rows * 3; n++) step(); } draw(); }
   }
 
   function step() {
@@ -64,6 +78,7 @@
   }
 
   function frame(now) {
+    if (!enabled) { running = false; return; }
     window.requestAnimationFrame(frame);
     if (now - last < FRAME_MS) return;
     last = now;
@@ -71,9 +86,10 @@
     draw();
   }
 
-  // The cursor sets things on fire
-  window.addEventListener('pointermove', function (e) {
-    var cx = Math.floor(e.clientX / CELL), cy = Math.floor(e.clientY / CELL), R = 3;
+  // Set a disc of cells on fire (the cursor does it, so does hovering the logo)
+  function ignite(px, py, R) {
+    if (!enabled) return;
+    var cx = Math.floor(px / CELL), cy = Math.floor(py / CELL);
     for (var dy = -R; dy <= R; dy++) {
       for (var dx = -R; dx <= R; dx++) {
         var x = cx + dx, y = cy + dy;
@@ -81,11 +97,32 @@
       }
     }
     if (reduced) draw();
+  }
+  window.addEventListener('pointermove', function (e) { ignite(e.clientX, e.clientY, 3); });
+
+  // Other scripts (the games) can feed the fire: doomFire.burst(strength 1..3)
+  window.doomFire = {
+    ignite: ignite,
+    setEnabled: function (on) {
+      enabled = on;
+      if (on && !reduced && !running) { running = true; last = 0; window.requestAnimationFrame(frame); }
+    },
+    burst: function (strength) {
+      var n = 4 + (strength || 1) * 5;
+      for (var i = 0; i < n; i++) ignite(Math.random() * window.innerWidth, window.innerHeight - 10 - Math.random() * 60 * (strength || 1), 4 + (strength || 1) * 2);
+    }
+  };
+
+  // Blog: hovering the logo lights a big fire under the paper's edge
+  var logo = document.querySelector('.logo a');
+  if (logo) logo.addEventListener('pointerenter', function () {
+    var r = logo.getBoundingClientRect();
+    for (var i = 0; i < 6; i++) ignite(r.left - 60 + Math.random() * (r.width + 120), window.innerHeight - 20 - Math.random() * 120, 6);
   });
 
   var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 60); });
 
   resize();
-  if (!reduced) window.requestAnimationFrame(frame);
+  if (!reduced && enabled) { running = true; window.requestAnimationFrame(frame); }
 })();

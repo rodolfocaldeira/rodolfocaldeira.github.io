@@ -1,0 +1,27 @@
+/* Dark mode and fire switch for the landing page. Loaded after style.css and doom-fire.css.
+   The choice is saved in localStorage ("blog:theme", "blog:fire"), the same keys as the blog,
+   so it carries between rodolfocaldeira.com and /blog/ (same origin). Plain CSS, no Sass step. */
+:root { --t-paper: #fff; --t-rule: #e4eeee; --t-ink: #333; --t-teal: #368b8f; --t-glow: 70, 200, 205; color-scheme: light; }
+
+html[data-theme="dark"] { color-scheme: dark; --t-paper: #13252a; --t-rule: #2a3d40; --t-ink: #e4efef; --t-teal: #55b8bd; }
+html[data-theme="dark"] body { background-color: #4f7c80; background-blend-mode: multiply; }
+html[data-theme="dark"] .container { background: var(--t-paper); box-shadow: 0 0 80px rgba(var(--t-glow), .35), 1px 1px 5px 1px #000; }
+html[data-theme="dark"] header,
+html[data-theme="dark"] a,
+html[data-theme="dark"] a:visited { color: var(--t-teal); }
+html[data-theme="dark"] a:hover { color: #8fd6d9; }
+html[data-theme="dark"] hr { background: #4a6466; }
+
+/* Switches, top right of the window */
+.controls { position: fixed; top: .6rem; right: .8rem; z-index: 4; display: flex; gap: .4rem; }
+.controls button { width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center; padding: 0; color: var(--t-teal); background: var(--t-paper); border: 2px solid var(--t-rule); border-radius: 50%; cursor: pointer; box-shadow: 0 0 14px rgba(var(--t-glow), .35); transition: color .2s, border-color .2s, transform .12s; }
+.controls button:hover { color: var(--t-ink); border-color: #5cc4c9; transform: translateY(-1px); }
+.controls button:focus-visible { outline: 2px dashed var(--t-teal); outline-offset: 3px; }
+.controls svg { width: 1.15rem; height: 1.15rem; display: block; }
+.controls .sun { display: none; }
+html[data-theme="dark"] .controls .sun { display: block; }
+html[data-theme="dark"] .controls .moon { display: none; }
+.controls .slash { display: none; }
+html[data-fire="off"] .controls .slash { display: block; }
+html[data-fire="off"] #fire { display: none; }
+@media print { .controls { display: none; } }
