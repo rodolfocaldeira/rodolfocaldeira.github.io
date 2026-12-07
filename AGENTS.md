@@ -45,6 +45,10 @@ of `main`, or a GitHub Actions workflow), and it goes live at
 
 Round buttons top right of `public/index.html`: dark mode (`css/theme.css`, plain CSS on top of the compiled `style.css`, so no Sass step) and fire on/off (`js/controls.js` and `js/doom-fire.js`, the same two files as the blog's `~/code/blog/js/`; keep them in sync). The choice is saved in `localStorage` under `blog:theme` and `blog:fire`. The landing page and `/blog/` are the same origin, so one choice applies to both. An inline script in the `<head>` applies it before first paint. Dark mode follows the system until the first click. Test locally with `python3 -m http.server 4100 --directory public`.
 
+## Link previews
+
+`public/index.html` has Open Graph and Twitter Card tags, with the image `public/img/og-image.png` (1200x630, same file as the blog's `assets/img/og-image.png`). It was rendered with headless Chrome from an HTML file using the Homestead fonts and the home page texture. To refresh a cached preview use Facebook's Sharing Debugger.
+
 ## Findings & learnings
 
 - **The user site's custom domain applies to all project sites.** This is what removes
