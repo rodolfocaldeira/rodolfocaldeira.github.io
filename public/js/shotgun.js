@@ -122,7 +122,7 @@
   function impact(x, y) {
     var rect = paper.getBoundingClientRect();
     var inside = x > rect.left && x < rect.right && y > rect.top && y < rect.bottom;
-    var colors = ['#368b8f', '#ffffff'];
+    var colors = [accent(), '#ffffff'];
     if (inside) {
       colors = pieceColors(x, y);
       var r = 10 + Math.random() * 16;
@@ -142,6 +142,12 @@
     if (window.doomFire) window.doomFire.ignite(x, y, 3);          // the hole lets the fire through
   }
 
+  // The scheme's accent colour (blog: --teal, landing page: --t-teal)
+  function accent() {
+    var cs = getComputedStyle(document.documentElement);
+    return (cs.getPropertyValue('--teal') || cs.getPropertyValue('--t-teal') || '#368b8f').trim();
+  }
+
   // Colours of whatever was hit: its background, its text colour, and the site teal
   function pieceColors(x, y) {
     var el = document.elementFromPoint(x, y), bg = null, fg = null;
@@ -150,7 +156,7 @@
       if (!fg) fg = cs.color;
       if (!bg && cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') bg = cs.backgroundColor;
     }
-    return [bg || '#ffffff', fg || '#333333', '#368b8f', bg || '#ffffff'];
+    return [bg || '#ffffff', fg || '#333333', accent(), bg || '#ffffff'];
   }
 
   /* ---------- The mask: a canvas of cells, opaque where the page is still there ---------- */
