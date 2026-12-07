@@ -209,7 +209,7 @@
   function spark(x, y, a, speed, color, size, life, gravity) {
     parts.push({ x: x, y: y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - (gravity ? 2 : 0), c: color, s: size, life: life || 0, age: 0, g: gravity ? 0.45 : 0.05 });
   }
-  function smoke(x, y) { parts.push({ x: x + Math.random() * 10 - 5, y: y, vx: Math.random() * 1.2 - .6, vy: -0.4 - Math.random() * 0.8, c: '#9aa7a8', s: 6 + Math.random() * 8, life: 0.9, age: 0, g: 0, smoke: true }); }
+  function smoke(x, y) { parts.push({ x: x + Math.random() * 10 - 5, y: y, vx: Math.random() * 1.2 - .6, vy: -0.4 - Math.random() * 0.8, c: (getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#9aa7a8').trim(), s: 6 + Math.random() * 8, life: 0.9, age: 0, g: 0, smoke: true }); }
 
   function loop() { if (looping) return; looping = true; var t0 = performance.now(); requestAnimationFrame(function f(now) { var dt = Math.min(48, now - t0); t0 = now; tick(dt); if (parts.length || pellets.length) requestAnimationFrame(f); else { looping = false; fctx.clearRect(0, 0, fx.width, fx.height); } }); }
   function tick(dt) {
