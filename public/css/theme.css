@@ -25,3 +25,13 @@ html[data-theme="dark"] .controls .moon { display: none; }
 html[data-fire="off"] .controls .slash { display: block; }
 html[data-fire="off"] #fire { display: none; }
 @media print { .controls { display: none; } }
+
+/* Christmas hat on the big R */
+h1.is-huge { padding-top: 0.3em; }
+h1.is-huge a { position: relative; display: inline-block; }
+h1.is-huge a::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  width: 140%; aspect-ratio: 1245 / 964; left: -4%; top: -36%;
+  background: url("../img/santa-hat.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
+}
