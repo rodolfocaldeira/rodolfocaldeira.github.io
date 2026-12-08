@@ -1,0 +1,20 @@
+/* Weapons: Uzis and shotgun (js/weapons.js) */
+.uzi, .sgun, .uzi-fx { position: fixed; pointer-events: none; }
+.uzi-fx { left: 0; top: 0; z-index: 6; }
+.uzi { z-index: 7; width: 120px; height: 64px; transform-origin: 40px 32px; image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
+.uzi-hud { position: fixed; left: .8rem; bottom: .8rem; z-index: 8; display: none; flex-wrap: wrap; max-width: calc(100vw - 1.6rem); align-items: center; gap: .6rem; padding: .4rem .7rem; font: .75rem/1.3 Georgia, serif; font-style: italic; color: var(--ink, var(--t-ink, #e4efef)); background: var(--paper, var(--t-paper, #0d1c1f)); border: 2px solid var(--teal, var(--t-teal, #368b8f)); box-shadow: 0 0 20px rgba(var(--teal-glow, var(--t-glow, 70, 200, 205)), .35); }
+.uzi-hud .uzi-repair { display: none; }
+.uzi-hud.has-holes .uzi-repair { display: inline-block; }
+.uzi-hud button { font-family: "HomesteadRegularRegular", Arial, sans-serif; font-style: normal; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--teal, var(--t-teal, #368b8f)); background: none; border: 1px solid var(--rule, var(--t-rule, #355055)); padding: .15rem .55rem; cursor: pointer; }
+.uzi-hud button:hover { color: #fff; border-color: var(--teal, var(--t-teal, #368b8f)); }
+body.uzi-on:not(.uzi-down) { user-select: none; -webkit-user-select: none; }
+body.uzi-on, body.uzi-on * { cursor: crosshair !important; }
+body.uzi-on .controls button, body.uzi-on .uzi-hud button { cursor: pointer !important; }
+body.uzi-on { touch-action: none; }
+body:not(.weapon-uzi) .uzi, body:not(.weapon-shotgun) .sgun { display: none; }
+.sgun { z-index: 7; width: 240px; height: 64px; transform-origin: 32px 36px; image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
+@media print { .uzi, .sgun, .uzi-fx, .uzi-hud { display: none !important; } }
+.container.shot { image-rendering: pixelated; }
+.container.shot * { image-rendering: auto; }
+body.uzi-on .uzi-hud { display: flex; }
+#shotgun-toggle[aria-pressed="true"] { color: #fff; background: var(--teal, var(--t-teal, #368b8f)); border-color: #fff; }

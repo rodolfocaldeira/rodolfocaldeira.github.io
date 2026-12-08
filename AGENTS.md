@@ -47,7 +47,7 @@ Round buttons top right of `public/index.html`: dark mode (`css/theme.css`, plai
 
 ## Shotgun mode
 
-A third round button (crosshair) top right. It turns on a pixel shotgun at the bottom of the window that aims at the cursor; a click fires a spread of pellets that punch crisp pixel holes in the paper (`.container`) and knock debris into the fire. `public/js/shotgun.js` and `public/css/shotgun.css` are copies of the blog's files (`~/code/blog/js/`, `css/`): keep them identical. The holes are a CSS mask built from a tiny canvas, so the page underneath is untouched; Esc stops, "Repair page" or a reload restores it.
+A third round button (crosshair) top right cycles the weapons: pixel shotgun, two pixel Uzis, off. Bullets punch crisp pixel holes in the paper (`.container`) and knock debris into the fire. `public/js/weapons.js` and `public/css/weapons.css` are copies of the blog's files (`~/code/blog/js/`, `css/`): keep them identical. The holes are a CSS mask built from a tiny canvas, so the real page is untouched; reload or "Repair page" restores it. Details in the blog README.
 
 ## Link previews
 
