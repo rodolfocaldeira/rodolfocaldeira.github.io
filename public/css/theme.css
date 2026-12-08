@@ -39,3 +39,10 @@ h1.is-huge a::after {
   background: url("../img/santa-hat.svg") center / contain no-repeat;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
 }
+
+/* The hat is wider than the R, so on phones it pushed the page wider than the screen and the
+   browser zoomed out, leaving the layout off centre. Clip any sideways overflow and keep the hat narrower on small screens. */
+html, body { overflow-x: clip; }
+@media (max-width: 480px) {
+  h1.is-huge a::after { width: 98%; left: 0; top: -22%; }
+}
