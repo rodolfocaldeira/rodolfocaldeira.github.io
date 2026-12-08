@@ -10,7 +10,7 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CELL = 6, MARGIN = 120, COOLDOWN = 380, PELLETS = 9;
   var on = false, built = false, last = 0;
-  var gun, hud, hudText, repairBtn, fx, fctx;
+  var gun, hud, repairBtn, fx, fctx;
   var aimX = window.innerWidth / 2, aimY = window.innerHeight / 3;
   var parts = [], pellets = [], looping = false;
   var holes = [], mask = null, mw = 0, mh = 0, maskBusy = false, maskDirty = false, maskURL = null;
@@ -37,15 +37,14 @@
 
     hud = document.createElement('div');
     hud.className = 'gun-hud';
-    hud.innerHTML = '<span class="gun-hud-text" aria-live="polite"></span> <button type="button" class="gun-sound"></button> <button type="button" class="gun-repair">Repair page</button>';
+    hud.innerHTML = '<button type="button" class="gun-sound"></button> <button type="button" class="gun-repair">Repair page</button>';
     document.body.appendChild(hud);
-    hudText = hud.querySelector('.gun-hud-text'); repairBtn = hud.querySelector('.gun-repair');
+    repairBtn = hud.querySelector('.gun-repair');
     var soundBtn = hud.querySelector('.gun-sound');
     function showSound() { soundBtn.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); }
     soundBtn.addEventListener('click', function () { soundOn = !soundOn; try { localStorage.setItem('blog:gunsound', soundOn ? 'on' : 'off'); } catch (e) {} showSound(); });
     repairBtn.addEventListener('click', repair);
     showSound();
-    hudText.textContent = 'Shotgun mode. Click to fire, Esc to stop.';
     window.addEventListener('resize', sizeFx);
   }
   function sizeFx() { if (!fx) return; fx.width = window.innerWidth; fx.height = window.innerHeight; }
